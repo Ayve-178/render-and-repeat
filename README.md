@@ -2,7 +2,7 @@
 
 **A React performance playground.** Interactive labs that *measure* React's rendering behavior in real time — so every optimization comes with the numbers to prove it, plus a head-to-head score and an AI component analyzer.
 
-🔗 **Live:** _Deploy to Vercel and add the URL here (see [Build & deploy](#build--deploy))._
+🔗 **Live:** https://render-and-repeat.vercel.app/
 
 <!-- Once deployed, capture the memo lab's versus scoreboard to docs/screenshot.png
      and uncomment: ![Render & Repeat](./docs/screenshot.png) -->
