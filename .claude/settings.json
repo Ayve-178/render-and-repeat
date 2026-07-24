@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm install clsx tailwind-merge)",
+      "PowerShell(npx tsc --noEmit)",
+      "PowerShell($env:PORT=3939; npm run dev)"
+    ]
+  }
+}

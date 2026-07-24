@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/*
+ * Class-based dark mode. Dark is the default "cockpit" experience (see the
+ * pre-paint theme script); light is a clean, professional fallback.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme — clean, modern, professional. A faintly tinted page background
+   lets the white surfaces/cards sit above it with depth (instead of stark white
+   on white). */
+:root {
+  --background: #f7f8f8;
+  --surface: #ffffff;
+  --surface-muted: #eef1f0;
+  --foreground: #16191b;
+  --muted: #5b6560;
+  --border: #e3e7e5;
+  --accent: #047857;
+  --accent-strong: #065f46;
+  --accent-foreground: #ffffff;
+  /* Soft accent wash for filled cards. */
+  --accent-soft: #e6f4ee;
+  --cyan: #0d9488;
+  --fast: #16a34a;
+  --slow: #e11d48;
+  --grid-line: rgba(22, 25, 27, 0.035);
+  --hud-glow: rgba(4, 120, 87, 0.06);
+}
+
+/* Dark theme — deep, refined slate (not neon). */
+.dark {
+  --background: #0d1211;
+  --surface: #151b19;
+  --surface-muted: #1d2422;
+  --foreground: #e6ebe8;
+  --muted: #93a09a;
+  --border: #28312e;
+  --accent: #34d399;
+  --accent-strong: #6ee7b7;
+  --accent-foreground: #0d1211;
+  --accent-soft: rgba(52, 211, 153, 0.13);
+  --cyan: #2dd4bf;
+  --fast: #4ade80;
+  --slow: #fb7185;
+  --grid-line: rgba(52, 211, 153, 0.05);
+  --hud-glow: rgba(52, 211, 153, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-cyan: var(--cyan);
+  --color-fast: var(--fast);
+  --color-slow: var(--slow);
+
+  --font-sans: var(--font-nunito);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Faint blueprint grid — the cockpit backdrop. */
+.cockpit-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Panel surface — a soft accent-tinted wash over the surface (no shadow; the
+   caller adds the border). */
+.hud-panel {
+  background:
+    radial-gradient(120% 100% at 0% 0%, var(--hud-glow), transparent 60%),
+    var(--surface);
+}
+
+/* Soft tonal wash for the hero — a gentle accent halo fading into the page, so
+   the top of the page carries color instead of reading as stark and empty. */
+.hero-wash {
+  background:
+    radial-gradient(
+      70% 60% at 50% -10%,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 70%
+    );
+}
+
+
+/* Motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  from {
+    background-position: -140% 0;
+  }
+  to {
+    background-position: 240% 0;
+  }
+}
+
+/* Shiki code blocks. */
+.shiki {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Side-by-side before/after. Two panes share a row per line: every line is at
+   least 1lh tall (blank fillers included) so the columns stay aligned even when
+   a pane scrolls horizontally on its own. */
+.split-diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.split-pane {
+  min-width: 0; /* let the <pre> scroll instead of stretching the grid track */
+}
+.split-pane + .split-pane {
+  border-left: 1px solid var(--border);
+}
+.split-label {
+  padding: 0.4rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.shiki-split {
+  padding: 0.5rem 0;
+}
+.shiki-split .line {
+  display: block;
+  min-width: max-content;
+  min-height: 1lh;
+  padding-inline: 1rem;
+}
+.split-old .line.changed {
+  background-color: color-mix(in srgb, #f85149 14%, transparent);
+}
+.split-new .line.changed {
+  background-color: color-mix(in srgb, #2ea043 15%, transparent);
+}
+.shiki-split .line.empty {
+  background-color: color-mix(in srgb, var(--muted) 7%, transparent);
+}
+/* In dark mode the rule above paints every span with the code background, so
+   clear it on split tokens and re-assert the row tints at higher specificity. */
+.dark .shiki-split span {
+  background-color: transparent !important;
+}
+.dark .split-old .line.changed {
+  background-color: color-mix(in srgb, #f85149 20%, transparent) !important;
+}
+.dark .split-new .line.changed {
+  background-color: color-mix(in srgb, #3fb950 20%, transparent) !important;
+}
+.dark .shiki-split .line.empty {
+  background-color: color-mix(in srgb, var(--muted) 12%, transparent) !important;
+}
+/* Stack the panes on narrow screens instead of cramping two code columns. */
+@media (max-width: 640px) {
+  .split-diff {
+    grid-template-columns: 1fr;
+  }
+  .split-pane + .split-pane {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* Respect users who ask for reduced motion (a11y). JS-driven motion (the metric
+   count-up and the WAAPI render-flash) opts out separately via
+   usePrefersReducedMotion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

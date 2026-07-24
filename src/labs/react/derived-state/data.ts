@@ -1,0 +1,23 @@
+/** A small, filterable product list shared by both variants. */
+export const PRODUCTS = [
+  "Apple",
+  "Avocado",
+  "Banana",
+  "Blueberry",
+  "Cherry",
+  "Grapefruit",
+  "Kiwi",
+  "Lemon",
+  "Lime",
+  "Mango",
+  "Nectarine",
+  "Orange",
+  "Papaya",
+  "Peach",
+  "Pear",
+  "Pineapple",
+  "Plum",
+  "Raspberry",
+  "Strawberry",
+  "Watermelon",
+];
